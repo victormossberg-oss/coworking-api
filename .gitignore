@@ -1,0 +1,20 @@
+ADMIN
+
+{
+    "username": "victor",
+    "password": "hemligt123"
+}
+
+USER
+
+{
+    "username": "victor2",
+    "password": "victor2026!"
+}
+
+USER
+
+{
+    "username": "testuser2",
+    "password": "test12345"
+}

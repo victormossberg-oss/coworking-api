@@ -5,6 +5,7 @@ import authRoutes from "./routes/authRoutes.js";
 import { requireAuth } from "./middleware/authMiddleware.js";
 import { requireAdmin } from "./middleware/adminMiddleware.js";
 import roomRoutes from "./routes/roomRoutes.js";
+import bookingRoutes from "./routes/bookingRoutes.js";
 
 dotenv.config();
 
@@ -15,8 +16,9 @@ const PORT = process.env.PORT || 3000;
 app.use(express.json());
 app.use("/", authRoutes);
 app.use("/rooms", roomRoutes);
+app.use("/bookings", bookingRoutes);
 
-// Första route
+//  Routes
 app.get("/", (req, res) => {
     res.json({
         message: "Welcome to Coworking API!"
