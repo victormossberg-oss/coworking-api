@@ -65,6 +65,7 @@ export const login = async (req, res) => {
         // Hitta användaren i databasen
         const user = await User.findOne({ username });
 
+
         if (!user) {
             return res.status(401).json({
                 message: "Invalid username or password"
@@ -76,6 +77,7 @@ export const login = async (req, res) => {
             password,
             user.password
         );
+
 
         if (!passwordMatch) {
             return res.status(401).json({
