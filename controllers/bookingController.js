@@ -3,6 +3,7 @@ import Room from "../models/Room.js";
 
 
 export const createBooking = async (req, res) => {
+    const io = req.app.get("io");
     try {
         const { roomId, startTime, endTime } = req.body;
 

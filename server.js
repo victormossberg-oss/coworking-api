@@ -6,10 +6,21 @@ import { requireAuth } from "./middleware/authMiddleware.js";
 import { requireAdmin } from "./middleware/adminMiddleware.js";
 import roomRoutes from "./routes/roomRoutes.js";
 import bookingRoutes from "./routes/bookingRoutes.js";
+import { createServer } from "http";
+import { Server } from "socket.io";
+import { connectRedis } from "./config/redis.js";
+import userRoutes from "./routes/userRoutes.js";
 
 dotenv.config();
 
 const app = express();
+const httpServer = createServer(app);
+const io = new Server(httpServer, {
+    cors: {
+        origin: "*",
+        methods: ["GET", "POST", "PUT", "DELETE"]
+    }
+});
 const PORT = process.env.PORT || 3000;
 
 // Middleware
@@ -17,6 +28,8 @@ app.use(express.json());
 app.use("/", authRoutes);
 app.use("/rooms", roomRoutes);
 app.use("/bookings", bookingRoutes);
+app.set("io", io);
+app.use("/users", userRoutes);
 
 //  Routes
 app.get("/", (req, res) => {
@@ -39,8 +52,18 @@ app.get("/admin", requireAuth, requireAdmin, (req, res) => {
     });
 });
 
-connectDB().then(() => {
-    app.listen(PORT, () => {
+connectDB().then(async () => {
+    await connectRedis();
+
+    httpServer.listen(PORT, () => {
         console.log(`Server running on port ${PORT}`);
+    });
+});
+
+io.on("connection", (socket) => {
+    console.log("A client connected:", socket.id);
+
+    socket.on("disconnect", () => {
+        console.log("A client disconnected:", socket.id);
     });
 });
