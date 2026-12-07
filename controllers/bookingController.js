@@ -60,6 +60,11 @@ export const createBooking = async (req, res) => {
             endTime: end
         });
 
+        io.emit("bookingCreated", {
+            message: "En ny bokning har skapats!",
+            bookingId: booking._id
+        });
+
         res.status(201).json({
             message: "Booking created successfully",
             booking

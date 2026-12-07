@@ -37,3 +37,43 @@ export const getUsers = async (req, res) => {
         });
     }
 };
+
+export const deleteUser = async (req, res) => {
+    try {
+        const { id } = req.params;
+
+        // Hitta användaren
+        const user = await User.findById(id);
+
+        if (!user) {
+            return res.status(404).json({
+                message: "User not found"
+            });
+        }
+
+        // Förhindra att admin tar bort sitt eget konto
+        if (user._id.toString() === req.user.id) {
+            return res.status(400).json({
+                message: "You cannot delete your own account"
+            });
+        }
+
+        // Ta bort användaren
+        await User.findByIdAndDelete(id);
+
+        // Rensa Redis-cachen
+        await redisClient.del("users");
+
+        res.json({
+            message: "User deleted successfully",
+            deletedUser: user.username
+        });
+
+    } catch (error) {
+        console.error("Delete user error:", error);
+
+        res.status(500).json({
+            message: "Failed to delete user"
+        });
+    }
+};

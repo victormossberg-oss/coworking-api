@@ -9,3 +9,7 @@ socket.on("connect", () => {
 socket.on("disconnect", () => {
     console.log("Disconnected from server");
 });
+
+socket.on("bookingCreated", (data) => {
+    console.log("New booking notification:", data);
+});
