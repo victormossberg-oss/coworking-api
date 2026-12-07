@@ -13,3 +13,11 @@ socket.on("disconnect", () => {
 socket.on("bookingCreated", (data) => {
     console.log("New booking notification:", data);
 });
+
+socket.on("bookingUpdated", (data) => {
+    console.log("Booking updated notification:", data);
+});
+
+socket.on("bookingDeleted", (data) => {
+    console.log("Booking deleted notification:", data);
+});

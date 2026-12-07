@@ -112,6 +112,7 @@ export const getBookings = async (req, res) => {
 //ÄNDRA BOKNING
 
 export const updateBooking = async (req, res) => {
+    const io = req.app.get("io");
     try {
         const { id } = req.params;
         const { roomId, startTime, endTime } = req.body;
@@ -190,6 +191,11 @@ export const updateBooking = async (req, res) => {
 
         await booking.save();
 
+        io.emit("bookingUpdated", {
+            message: "En bokning har uppdaterats!",
+            bookingId: booking._id
+        });
+
         res.status(200).json({
             message: "Booking updated successfully",
             booking
@@ -206,6 +212,7 @@ export const updateBooking = async (req, res) => {
 //TA BORT BOKNING
 
 export const deleteBooking = async (req, res) => {
+    const io = req.app.get("io");
     try {
         const { id } = req.params;
 
@@ -230,6 +237,12 @@ export const deleteBooking = async (req, res) => {
 
         // Ta bort bokningen
         await Booking.findByIdAndDelete(id);
+
+        // Skicka realtidsnotis
+        io.emit("bookingDeleted", {
+            message: "En bokning har tagits bort!",
+            bookingId: booking._id
+        });
 
         res.status(200).json({
             message: "Booking deleted successfully"
