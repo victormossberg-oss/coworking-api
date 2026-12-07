@@ -1,14 +1,21 @@
-ADMIN
+# Dependencies
+node_modules/
 
-{
-    "username": "victor",
-    "password": "hemligt123"
-}
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
 
+# Logs
+logs/
+*.log
 
-USER
+# OS files
+.DS_Store
 
-{
-    "username": "testuser2",
-    "password": "test12345"
-}
+# Build output
+dist/
+coverage/
+
+# Logins
+test_ACCOUNTS.md

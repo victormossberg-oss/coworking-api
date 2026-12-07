@@ -14,6 +14,7 @@ const connectRedis = async () => {
         console.log("Redis connected successfully!");
     } catch (error) {
         console.error("Redis connection failed:", error.message);
+        throw error;
     }
 };
 

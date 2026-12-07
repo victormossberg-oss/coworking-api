@@ -58,13 +58,22 @@ app.get("/admin", requireAuth, requireAdmin, (req, res) => {
 // Central felhantering – ska ligga sist
 app.use(errorMiddleware);
 
-connectDB().then(async () => {
-    await connectRedis();
+const startServer = async () => {
+    try {
+        await connectDB();
+        await connectRedis();
 
-    httpServer.listen(PORT, () => {
-        console.log(`Server running on port ${PORT}`);
-    });
-});
+        httpServer.listen(PORT, () => {
+            console.log(`Server running on port ${PORT}`);
+        });
+
+    } catch (error) {
+        console.error("Failed to start server:", error);
+        process.exit(1);
+    }
+};
+
+startServer();
 
 io.on("connection", (socket) => {
     console.log("A client connected:", socket.id);
