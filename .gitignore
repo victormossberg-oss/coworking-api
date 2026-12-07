@@ -17,5 +17,8 @@ logs/
 dist/
 coverage/
 
-# Logins
+# Postman files containing local credentials or tokens
+.postman/
+postman/globals/
+TEST_ACCOUNTS.md
 test_ACCOUNTS.md
