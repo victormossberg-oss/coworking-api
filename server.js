@@ -12,6 +12,7 @@ import { connectRedis } from "./config/redis.js";
 import userRoutes from "./routes/userRoutes.js";
 import loggerMiddleware from "./middleware/loggerMiddleware.js";
 import errorMiddleware from "./middleware/errorMiddleware.js";
+import cors from "cors";
 
 dotenv.config();
 
@@ -25,7 +26,13 @@ const io = new Server(httpServer, {
 });
 const PORT = process.env.PORT || 3000;
 
+
 // Middleware
+app.use(cors({
+    origin: "http://localhost:5173"
+}));
+
+app.use(express.json());
 app.use(express.json());
 app.use(loggerMiddleware);
 app.use("/", authRoutes);
