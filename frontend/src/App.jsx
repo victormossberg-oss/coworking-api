@@ -2,12 +2,18 @@
 import { useState, useEffect } from 'react'
 import './App.css'
 import Login from './components/Login'
+import BookingForm from './components/BookingForm'
+import { io } from 'socket.io-client'
+import MyBookings from './components/MyBookings'
 
 function App() {
+const [selectedRoom, setSelectedRoom] = useState(null)
 const [token, setToken] = useState(localStorage.getItem('token'))
 const [rooms, setRooms] = useState([])
 const [loading, setLoading] = useState(true)
 const [error, setError] = useState('')
+const [notification, setNotification] = useState('')
+const [currentPage, setCurrentPage] = useState('home')
 
 const handleLogin = (newToken) => {
   localStorage.setItem('token', newToken)
@@ -18,6 +24,34 @@ const handleLogout = () => {
   localStorage.removeItem('token')
   setToken(null)
 }
+
+
+
+
+useEffect(() => {
+  const socket = io('http://localhost:3000')
+  let notificationTimer
+
+  const showNotification = (data) => {
+    setNotification(data.message)
+
+    clearTimeout(notificationTimer)
+
+    notificationTimer = setTimeout(() => {
+      setNotification('')
+    }, 4000)
+  }
+
+  socket.on('bookingCreated', showNotification)
+  socket.on('bookingDeleted', showNotification)
+
+  return () => {
+    clearTimeout(notificationTimer)
+    socket.disconnect()
+  }
+}, [])
+
+
 
 useEffect(() => {
   const fetchRooms = async () => {
@@ -49,42 +83,72 @@ if (!token) {
 }
   return (
     <div className="app">
+      {notification && (
+  <div className="notification">
+    <span>✓</span>
+    {notification}
+  </div>
+)}
       <header className="navbar">
         <h1>Coworking Space</h1>
 
 <nav>
-  <a href="#">Hem</a>
-  <a href="#">Rum</a>
-  <a href="#">Mina bokningar</a>
-  <button onClick={handleLogout}>Logga ut</button>
+  <button onClick={() => setCurrentPage('home')}>
+    Hem
+  </button>
+
+  <button onClick={() => setCurrentPage('bookings')}>
+    Mina bokningar
+  </button>
+
+  <button onClick={handleLogout}>
+    Logga ut
+  </button>
 </nav>
       </header>
 
-      <main className="main-content">
-        <h2>Välkommen till Coworking Space</h2>
-        <p>
-          Boka ett arbetsrum!
-        </p>
+      
+<main className="main-content">
+  {currentPage === 'home' && (
+    <>
+      <h2>Välkommen till Coworking Space</h2>
+      <p>Boka ett arbetsrum!</p>
 
+      <div className="room-container">
+        {loading && <p>Laddar rum...</p>}
+        {error && <p>{error}</p>}
 
-<div className="room-container">
-  {loading && <p>Laddar rum...</p>}
+        {!loading && !error && rooms.map((room) => (
+          <div className="room-card" key={room._id}>
+            <h3>{room.name}</h3>
+            <p>
+              Typ: {room.type === 'conference'
+                ? 'Konferensrum'
+                : 'Arbetsplats'}
+            </p>
+            <p>Kapacitet: {room.capacity} personer</p>
+            <button onClick={() => setSelectedRoom(room)}>
+              Boka rum
+            </button>
+          </div>
+        ))}
+      </div>
 
-  {error && <p>{error}</p>}
+      {selectedRoom && (
+        <BookingForm
+          room={selectedRoom}
+          token={token}
+          onBookingCreated={() => setSelectedRoom(null)}
+        />
+      )}
+    </>
+  )}
 
-  {!loading && !error && rooms.map((room) => (
-    <div className="room-card" key={room._id}>
-      <h3>{room.name}</h3>
-      <p>
-        Typ: {room.type === 'conference' ? 'Konferensrum' : 'Arbetsplats'}
-      </p>
-      <p>Kapacitet: {room.capacity} personer</p>
-      <button>Boka rum</button>
-    </div>
-  ))}
-</div>
+  {currentPage === 'bookings' && (
+    <MyBookings token={token} />
+  )}
+</main>
 
-      </main>
     </div>
   )
 }
