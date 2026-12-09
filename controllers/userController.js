@@ -1,5 +1,6 @@
 import User from "../models/User.js";
 import { redisClient } from "../config/redis.js";
+import Booking from "../models/Booking.js";
 
 export const getUsers = async (req, res) => {
     try {
@@ -57,6 +58,9 @@ export const deleteUser = async (req, res) => {
                 message: "You cannot delete your own account"
             });
         }
+
+        // Ta bort användarens bokningar
+        await Booking.deleteMany({ userId: id });
 
         // Ta bort användaren
         await User.findByIdAndDelete(id);

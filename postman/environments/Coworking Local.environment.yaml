@@ -1,0 +1,14 @@
+name: Coworking Local
+values:
+  - key: baseUrl
+    value: ''
+  - key: userToken
+    secret: true
+  - key: adminToken
+    secret: true
+  - key: bookingId
+    value: ''
+  - key: roomId
+    value: ''
+  - key: userId
+    value: ''

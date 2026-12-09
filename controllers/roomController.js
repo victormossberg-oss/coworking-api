@@ -1,4 +1,5 @@
 import Room from "../models/Room.js";
+import { redisClient } from "../config/redis.js";
 
 //SKAPA NYTT RUM
 
@@ -19,6 +20,8 @@ export const createRoom = async (req, res) => {
             capacity,
             type
         });
+        // Rensa rumscachen
+        await redisClient.del("rooms");
 
         res.status(201).json({
             message: "Room created successfully",
@@ -35,22 +38,44 @@ export const createRoom = async (req, res) => {
 
 //HÄMTA ALLA RUM
 
+
 export const getRooms = async (req, res) => {
     try {
+        // Kontrollera om rummen finns i Redis
+        const cachedRooms = await redisClient.get("rooms");
+
+        if (cachedRooms) {
+            console.log("Rooms fetched from Redis");
+
+            return res.status(200).json(JSON.parse(cachedRooms));
+        }
+
+        // Hämta rummen från MongoDB
+        console.log("Rooms fetched from MongoDB");
+
         const rooms = await Room.find();
 
-        res.status(200).json({
+        const result = {
             count: rooms.length,
             rooms
+        };
+
+        // Spara resultatet i Redis i 60 sekunder
+        await redisClient.set("rooms", JSON.stringify(result), {
+            EX: 60
         });
 
+        res.status(200).json(result);
+
     } catch (error) {
+        console.error("Get rooms error:", error);
+
         res.status(500).json({
-            message: "Failed to fetch rooms",
-            error: error.message
+            message: "Failed to fetch rooms"
         });
     }
 };
+
 
 //UPPDATERA RUM
 
@@ -73,6 +98,8 @@ export const updateRoom = async (req, res) => {
                 message: "Room not found"
             });
         }
+        // Rensa rumscachen
+        await redisClient.del("rooms");
 
         res.status(200).json({
             message: "Room updated successfully",
@@ -111,4 +138,5 @@ export const deleteRoom = async (req, res) => {
             error: error.message
         });
     }
+    await redisClient.del("rooms");
 };
