@@ -7,30 +7,42 @@ function AdminUsers({ token }) {
   const [error, setError] = useState('')
   const [message, setMessage] = useState('')
 
-  const fetchUsers = async () => {
-    try {
-      const response = await fetch('http://localhost:3000/users', {
-        headers: {
-          Authorization: `Bearer ${token}`
-        }
-      })
-
-      const data = await response.json()
-
-      if (!response.ok) {
-        throw new Error(data.message || 'Kunde inte hämta användare')
-      }
-
-      setUsers(data.users)
-    } catch (error) {
-      setError(error.message)
-    } finally {
-      setLoading(false)
-    }
-  }
-
   useEffect(() => {
+    let ignore = false
+
+    const fetchUsers = async () => {
+      try {
+        const response = await fetch('http://localhost:3000/users', {
+          headers: {
+            Authorization: `Bearer ${token}`
+          }
+        })
+
+        const data = await response.json()
+
+        if (!response.ok) {
+          throw new Error(data.message || 'Kunde inte hämta användare')
+        }
+
+        if (!ignore) {
+          setUsers(data.users)
+        }
+      } catch (error) {
+        if (!ignore) {
+          setError(error.message)
+        }
+      } finally {
+        if (!ignore) {
+          setLoading(false)
+        }
+      }
+    }
+
     fetchUsers()
+
+    return () => {
+      ignore = true
+    }
   }, [token])
 
   const handleDelete = async (userId) => {
