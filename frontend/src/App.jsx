@@ -218,10 +218,6 @@ function App() {
 
             {activePage === 'rooms' && (
               <section className="admin-section">
-                <div className="section-intro">
-                  <h2>Rumshantering</h2>
-                  <p>Skapa nya rum eller ändra och ta bort befintliga rum.</p>
-                </div>
 
                 <AdminRooms
                   token={token}
@@ -233,10 +229,6 @@ function App() {
 
             {activePage === 'bookings' && (
               <section className="admin-section">
-                <div className="section-intro">
-                  <h2>Alla bokningar</h2>
-                  <p>Överblick över bokningar och vilka användare som gjort dem.</p>
-                </div>
 
                 <MyBookings token={token} role={role} />
               </section>
@@ -244,10 +236,6 @@ function App() {
 
             {activePage === 'users' && (
               <section className="admin-section">
-                <div className="section-intro">
-                  <h2>Användarhantering</h2>
-                  <p>Visa registrerade användare och hantera deras konton.</p>
-                </div>
 
                 <AdminUsers token={token} />
               </section>
