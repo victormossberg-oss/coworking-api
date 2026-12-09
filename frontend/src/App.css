@@ -611,6 +611,33 @@ button:hover {
   padding: 20px 0;
 }
 
+/* Användarkort */
+.user-card > div {
+  flex: 1;
+  text-align: left;
+}
+
+.user-card h3 {
+  text-align: left;
+  margin-bottom: 8px;
+}
+
+.user-card p {
+  text-align: left;
+  margin: 0;
+  color: #8291a5;
+}
+
+/* Ta bort användare */
+.user-card .cancel-button {
+  background: #fff0f0;
+  color: #c63939;
+}
+
+.user-card .cancel-button:hover {
+  background: #ffe0e0;
+}
+
 /* =====================================
    8. BOKNINGSFORMULÄR
 ===================================== */
