@@ -4,11 +4,21 @@ import { useState } from 'react'
 function BookingForm({ room, token, onBookingCreated }) {
   const [startTime, setStartTime] = useState('')
   const [endTime, setEndTime] = useState('')
-  const [message, setMessage] = useState('')
+  const [error, setError] = useState('')
 
   const handleSubmit = async (e) => {
     e.preventDefault()
-    setMessage('')
+    setError('')
+
+    if (!startTime || !endTime) {
+      setError('Du måste ange både start- och sluttid')
+      return
+    }
+
+    if (new Date(endTime) <= new Date(startTime)) {
+      setError('Sluttiden måste vara efter starttiden')
+      return
+    }
 
     try {
       const response = await fetch('http://localhost:3000/bookings', {
@@ -19,8 +29,8 @@ function BookingForm({ room, token, onBookingCreated }) {
         },
         body: JSON.stringify({
           roomId: room._id,
-          startTime,
-          endTime
+          startTime: new Date(startTime).toISOString(),
+          endTime: new Date(endTime).toISOString()
         })
       })
 
@@ -30,42 +40,62 @@ function BookingForm({ room, token, onBookingCreated }) {
         throw new Error(data.message || 'Bokningen misslyckades')
       }
 
-      setMessage('Bokningen skapades!')
-      setStartTime('')
-      setEndTime('')
-
-      if (onBookingCreated) {
-        onBookingCreated()
-      }
+      onBookingCreated()
     } catch (error) {
-      setMessage(error.message)
+      setError(error.message)
     }
   }
 
   return (
-    <form onSubmit={handleSubmit}>
+    <div className="booking-edit-fields">
       <h3>Boka {room.name}</h3>
 
-      <label>Starttid</label>
-      <input
-        type="datetime-local"
-        value={startTime}
-        onChange={(e) => setStartTime(e.target.value)}
-        required
-      />
+      <p className="booking-room-type">
+        {room.type === 'conference' ? 'Konferensrum' : 'Arbetsplats'}
+        {' · '}
+        Kapacitet: {room.capacity} personer
+      </p>
 
-      <label>Sluttid</label>
-      <input
-        type="datetime-local"
-        value={endTime}
-        onChange={(e) => setEndTime(e.target.value)}
-        required
-      />
+      <form onSubmit={handleSubmit} className="booking-edit-form">
 
-      <button type="submit">Boka</button>
+        <div className="booking-field">
+          <label>Starttid</label>
+          <input
+            type="datetime-local"
+            value={startTime}
+            onChange={(e) => setStartTime(e.target.value)}
+            required
+          />
+        </div>
 
-      {message && <p>{message}</p>}
-    </form>
+        <div className="booking-field">
+          <label>Sluttid</label>
+          <input
+            type="datetime-local"
+            value={endTime}
+            onChange={(e) => setEndTime(e.target.value)}
+            required
+          />
+        </div>
+
+        {error && <p className="error">{error}</p>}
+
+        <div className="booking-form-actions">
+          <button type="submit" className="save-room-button">
+            Boka rum
+          </button>
+
+          <button
+            type="button"
+            className="secondary-button"
+            onClick={onBookingCreated}
+          >
+            Avbryt
+          </button>
+        </div>
+
+      </form>
+    </div>
   )
 }
 

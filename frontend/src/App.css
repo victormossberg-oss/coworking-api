@@ -1,4 +1,8 @@
 
+/* =====================================
+   1. GRUNDINSTÄLLNINGAR
+===================================== */
+
 * {
   margin: 0;
   padding: 0;
@@ -7,12 +11,730 @@
 
 body {
   font-family: Arial, sans-serif;
-  background-color: #f5f6fa;
-  color: #222;
+  background: #f4f6f9;
+  color: #263445;
 }
 
+button {
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.2s, transform 0.2s;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+/* =====================================
+   2. ADMINPANEL – LAYOUT
+===================================== */
+
+.admin-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.admin-sidebar {
+  width: 250px;
+  min-width: 250px;
+  background: #192b42;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 16px 20px;
+}
+
+.sidebar-brand {
+  padding: 0 12px 35px;
+  border-bottom: 1px solid #34465c;
+}
+
+.sidebar-brand h1 {
+  font-size: 23px;
+  margin-bottom: 7px;
+}
+
+.sidebar-brand span {
+  color: #91a5bd;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.sidebar-label {
+  color: #8195ac;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  padding: 28px 12px 12px;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  text-align: left;
+  padding: 13px 14px;
+  color: #c5d0dd;
+  background: transparent;
+  border-radius: 7px;
+  font-size: 14px;
+}
+
+.sidebar-link:hover {
+  background: #293e58;
+  color: white;
+}
+
+.sidebar-link.active {
+  background: #3974c6;
+  color: white;
+}
+
+.sidebar-icon {
+  width: 22px;
+  font-size: 19px;
+  text-align: center;
+}
+
+.sidebar-logout {
+  margin-top: auto;
+  background: #293e58;
+  color: white;
+  text-align: left;
+  padding: 13px 15px;
+}
+
+.sidebar-logout:hover {
+  background: #3a506b;
+}
+
+/* Admin – huvudyta */
+
+.admin-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-topbar {
+  min-height: 95px;
+  background: white;
+  border-bottom: 1px solid #e5e9ef;
+  padding: 20px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.admin-topbar-label {
+  color: #8290a1;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  font-weight: bold;
+}
+
+.admin-topbar h2 {
+  color: #263c58;
+  font-size: 23px;
+  margin-top: 6px;
+}
+
+.admin-role {
+  background: #edf3fb;
+  color: #3974c6;
+  padding: 9px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.admin-content {
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 35px 40px;
+}
+
+/* =====================================
+   3. ADMIN – ÖVERSIKT
+===================================== */
+
+.welcome-panel {
+  background: white;
+  border: 1px solid #e5e9ef;
+  border-radius: 12px;
+  padding: 30px;
+  margin-bottom: 35px;
+  box-shadow: 0 3px 12px rgba(30, 50, 75, 0.04);
+}
+
+.welcome-panel h2 {
+  color: #263c58;
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+.welcome-panel p {
+  color: #6b7787;
+  line-height: 1.6;
+  max-width: 650px;
+}
+
+.section-heading {
+  font-size: 18px;
+  color: #263c58;
+  margin-bottom: 18px;
+}
+
+.admin-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 18px;
+}
+
+.admin-shortcut {
+  background: white;
+  border: 1px solid #e5e9ef;
+  border-radius: 10px;
+  padding: 22px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  text-align: left;
+  min-height: 105px;
+  box-shadow: 0 3px 12px rgba(30, 50, 75, 0.04);
+}
+
+.admin-shortcut:hover {
+  border-color: #3974c6;
+  background: #fbfdff;
+}
+
+.shortcut-icon {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  background: #edf3fb;
+  color: #3974c6;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+}
+
+.admin-shortcut strong {
+  display: block;
+  color: #263c58;
+  margin-bottom: 6px;
+}
+
+.admin-shortcut small {
+  display: block;
+  color: #7a8796;
+  font-size: 12px;
+}
+
+.shortcut-arrow {
+  margin-left: auto;
+  color: #3974c6;
+  font-size: 20px;
+}
+
+/* =====================================
+   4. ADMIN – SEKTIONER
+===================================== */
+
+.admin-section {
+  background: white;
+  border: 1px solid #e5e9ef;
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: 0 3px 12px rgba(30, 50, 75, 0.04);
+}
+
+.section-intro {
+  margin-bottom: 28px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid #edf0f4;
+}
+
+.section-intro h2 {
+  color: #263c58;
+  font-size: 22px;
+  margin-bottom: 9px;
+}
+
+.section-intro p {
+  color: #7a8796;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* =====================================
+   5. RUMSHANTERING
+===================================== */
+
+.admin-rooms {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* Skapa rum */
+
+.room-create-section {
+  background: #f8fafc;
+  border: 1px solid #e5e9ef;
+  border-radius: 10px;
+  padding: 24px;
+}
+
+.room-create-section h3,
+.rooms-heading h3 {
+  color: #263c58;
+  font-size: 19px;
+  margin-bottom: 7px;
+}
+
+.room-create-section > p,
+.rooms-heading p {
+  color: #7a8796;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.room-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label,
+.edit-room-form label {
+  color: #526174;
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.room-form input,
+.room-form select,
+.edit-room-form input,
+.edit-room-form select {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #dce2e9;
+  border-radius: 6px;
+  background: white;
+  font-size: 14px;
+}
+
+.create-room-button {
+  background: #3974c6;
+  color: white;
+  align-self: end;
+  min-height: 40px;
+}
+
+.create-room-button:hover,
+.save-room-button:hover {
+  background: #285b9e;
+}
+
+/* Tillgängliga rum */
+
+.available-rooms-section {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.rooms-heading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+}
+
+.rooms-heading > div {
+  text-align: center;
+}
+
+.rooms-heading p {
+  margin-bottom: 0;
+}
+
+.room-count {
+  position: absolute;
+  right: 0;
+  background: #edf3fb;
+  color: #3974c6;
+  border-radius: 20px;
+  padding: 7px 13px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* Rumskort i admin */
+
+.admin-room-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+}
+
+.admin-room-card {
+  background: white;
+  border: 1px solid #e5e9ef;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 3px 10px rgba(30, 50, 75, 0.04);
+}
+
+.room-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.room-type-icon {
+  color: #3974c6;
+  background: #edf3fb;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  font-size: 20px;
+}
+
+.room-type-badge {
+  background: #edf3fb;
+  color: #3974c6;
+  padding: 6px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.admin-room-card h4 {
+  color: #263c58;
+  font-size: 17px;
+  margin-bottom: 9px;
+}
+
+.room-capacity {
+  color: #7a8796;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+/* Rumsknappar */
+
+.room-actions {
+  display: flex;
+  gap: 9px;
+  margin-top: 15px;
+}
+
+.room-actions button {
+  flex: 1;
+}
+
+.edit-room-button {
+  background: #edf3fb;
+  color: #3974c6;
+}
+
+.edit-room-button:hover {
+  background: #dce8f8;
+}
+
+.delete-room-button {
+  background: #fff0f0;
+  color: #c63939;
+}
+
+.delete-room-button:hover {
+  background: #ffe0e0;
+}
+
+/* Redigera rum */
+
+.save-room-button {
+  background: #3974c6;
+  color: white;
+}
+
+.secondary-button {
+  background: #edf0f4;
+  color: #526174;
+}
+
+.edit-room-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.edit-room-form h4 {
+  margin-bottom: 8px;
+}
+
+.no-rooms {
+  color: #7a8796;
+  padding: 20px;
+  background: #f8fafc;
+  border-radius: 8px;
+}
+
+/* =====================================
+   6. ANVÄNDARHANTERING
+===================================== */
+
+.admin-users {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.admin-users h2 {
+  color: #263c58;
+  margin-bottom: 5px;
+}
+
+.user-card {
+  background: white;
+  border: 1px solid #e5e9ef;
+  border-radius: 8px;
+  padding: 17px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.user-card h3 {
+  color: #263c58;
+  margin-bottom: 6px;
+}
+
+.user-card p {
+  color: #7a8796;
+  font-size: 13px;
+}
+
+/* =====================================
+   7. BOKNINGAR
+===================================== */
+
+.my-bookings-section {
+  margin-top: 35px;
+  background: white;
+  border: 1px solid #e5e9ef;
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: 0 3px 12px rgba(30, 50, 75, 0.04);
+}
+
+.bookings-page h2 {
+  color: #263c58;
+  font-size: 22px;
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.bookings-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 18px;
+}
+
+.booking-card {
+  background: white;
+  border: 1px solid #e5e9ef;
+  border-radius: 10px;
+  padding: 22px;
+  box-shadow: 0 3px 10px rgba(30, 50, 75, 0.04);
+}
+
+.booking-card h3 {
+  color: #263c58;
+  font-size: 18px;
+  margin-bottom: 15px;
+}
+
+.booking-card p {
+  color: #6b7787;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+
+.booking-card button:not(.cancel-button) {
+  background: #edf3fb;
+  color: #3974c6;
+  margin-top: 10px;
+  margin-right: 8px;
+}
+
+.booking-card button:not(.cancel-button):hover {
+  background: #dce8f8;
+}
+
+.booking-card .cancel-button {
+  background: #fff0f0;
+  color: #c63939;
+}
+
+.booking-card .cancel-button:hover {
+  background: #ffe0e0;
+}
+
+.no-bookings {
+  color: #7a8796;
+  padding: 20px 0;
+}
+
+/* =====================================
+   8. BOKNINGSFORMULÄR
+===================================== */
+
+.booking-form-card {
+  width: 100%;
+  max-width: 790px;
+  margin: 25px auto;
+  padding: 40px 50px;
+  background: white;
+  border: 1px solid #e5e9ef;
+  border-radius: 20px;
+  box-shadow: 0 4px 15px rgba(30, 50, 75, 0.05);
+  text-align: center;
+}
+
+.booking-form-card h3 {
+  color: #263c58;
+  font-size: 28px;
+  margin-bottom: 18px;
+}
+
+.booking-room-type {
+  color: #6b7787;
+  font-size: 18px;
+  margin-bottom: 35px;
+}
+
+.booking-edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.booking-field {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: center;
+}
+
+.booking-field label {
+  color: #526174;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.booking-field input {
+  width: 100%;
+  padding: 18px;
+  border: 1px solid #dce2e9;
+  border-radius: 10px;
+  font-size: 17px;
+  color: #263445;
+  background: white;
+}
+
+.booking-form-actions {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.booking-form-actions button {
+  padding: 15px 28px;
+  font-size: 17px;
+}
+
+
+/* =====================================
+   9. LEDIGA RUM – ANVÄNDARVY
+===================================== */
+
+.room-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 18px;
+}
+
+.room-container .room-card {
+  background: white;
+  border: 1px solid #e5e9ef;
+  border-radius: 10px;
+  padding: 22px;
+  box-shadow: 0 3px 10px rgba(30, 50, 75, 0.04);
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+
+.room-container .room-card h3 {
+  color: #263c58;
+  font-size: 18px;
+  margin-bottom: 15px;
+}
+
+.room-container .room-card p {
+  color: #6b7787;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+
+.room-container .room-card button {
+  background: #edf3fb;
+  color: #3974c6;
+  font-size: 14px;
+  padding: 10px 18px;
+  margin-top: 10px;
+  border-radius: 6px;
+}
+
+.room-container .room-card button:hover {
+  background: #dce8f8;
+}
+
+
+/* =====================================
+   10. VANLIG ANVÄNDARVY
+===================================== */
+
 .navbar {
-  background-color: #ffffff;
+  background: white;
   padding: 20px 8%;
   display: flex;
   justify-content: space-between;
@@ -25,117 +747,55 @@ body {
   color: #263c58;
 }
 
-.navbar nav {
-  display: flex;
-  gap: 25px;
+.navbar button {
+  background: #c63939;
+  color: white;
 }
 
-.navbar a {
-  text-decoration: none;
-  color: #444;
-  font-size: 15px;
-}
-
-.navbar a:hover {
-  color: #3974c6;
+.navbar button:hover {
+  background: #a52e2e;
 }
 
 .main-content {
   max-width: 1100px;
-  margin: 70px auto;
+  margin: 50px auto;
   padding: 0 20px;
 }
 
 .main-content h2 {
-  font-size: 32px;
-  margin-bottom: 12px;
+  font-size: 26px;
+  margin-bottom: 15px;
   color: #263c58;
 }
 
 .main-content > p {
   color: #666;
-  margin-bottom: 40px;
+  margin-bottom: 30px;
 }
 
-.room-container {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 25px;
+/* =====================================
+   11. MEDDELANDEN OCH NOTISER
+===================================== */
+
+.error {
+  color: #c0392b;
+  margin: 12px 0;
 }
 
-.room-card {
-  background-color: #ffffff;
-  padding: 30px;
-  border-radius: 12px;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
-}
-
-.room-card h3 {
-  font-size: 21px;
-  margin-bottom: 12px;
-  color: #263c58;
-}
-
-.room-card p {
-  color: #666;
-  margin-bottom: 25px;
-  line-height: 1.5;
-}
-
-.room-card button {
-  background-color: #3974c6;
-  color: white;
-  border: none;
-  padding: 12px 18px;
-  border-radius: 6px;
-  cursor: pointer;
+.success-message {
+  color: #216b3a;
+  background: #e8f7ed;
+  border: 1px solid #b8e4c5;
+  border-radius: 7px;
+  padding: 12px 15px;
   font-size: 14px;
 }
-
-.room-card button:hover {
-  background-color: #285b9e;
-}
-
-@media (max-width: 650px) {
-  .navbar {
-    flex-direction: column;
-    gap: 20px;
-  }
-
-  .navbar nav {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 15px;
-  }
-
-  .room-container {
-    grid-template-columns: 1fr;
-  }
-
-  .main-content {
-    margin-top: 40px;
-  }
-}
-
-.navbar button {
-  background-color: #c63939;
-  color: white;
-  border: none;
-  padding: 10px 18px;
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-.navbar button:hover {
-  background-color: #781515;
-}
-
 
 .notification {
   position: fixed;
   top: 20px;
   right: 20px;
-  background-color: #e8f7ed;
+  background: #e8f7ed;
   color: #216b3a;
   border: 1px solid #b8e4c5;
   padding: 16px 24px;
@@ -158,61 +818,248 @@ body {
     opacity: 0;
     transform: translateX(30px);
   }
+
   to {
     opacity: 1;
     transform: translateX(0);
   }
 }
 
+/* =====================================
+   12. MOBILANPASSNING
+===================================== */
 
-.bookings-page {
+@media (max-width: 800px) {
+  .admin-sidebar {
+    width: 205px;
+    min-width: 205px;
+  }
+
+  .admin-content {
+    padding: 25px 20px;
+  }
+
+  .admin-topbar {
+    padding: 18px 22px;
+  }
+}
+
+@media (max-width: 600px) {
+  /* Adminmeny */
+
+  .admin-layout {
+    flex-direction: column;
+  }
+
+  .admin-sidebar {
+    width: 100%;
+    min-width: 0;
+    padding: 15px;
+  }
+
+  .sidebar-brand {
+    padding: 5px 8px 15px;
+  }
+
+  .sidebar-brand h1 {
+    font-size: 20px;
+  }
+
+  .sidebar-label {
+    padding: 15px 8px 8px;
+  }
+
+  .sidebar-nav {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .sidebar-link {
+    padding: 11px 8px;
+    font-size: 12px;
+  }
+
+  .sidebar-logout {
+    margin-top: 12px;
+  }
+
+  /* Admininnehåll */
+
+  .admin-topbar {
+    min-height: 75px;
+    padding: 15px 20px;
+  }
+
+  .admin-topbar h2 {
+    font-size: 19px;
+  }
+
+  .admin-content {
+    padding: 20px 14px;
+  }
+
+  .admin-section {
+    padding: 18px;
+  }
+
+  .welcome-panel {
+    padding: 22px;
+  }
+
+  .user-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  /* Rumshantering */
+
+  .room-form {
+    grid-template-columns: 1fr;
+  }
+
+  .rooms-heading {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .rooms-heading .room-count {
+    position: static;
+  }
+
+  /* Bokningar */
+
+  .my-bookings-section {
+    padding: 18px;
+  }
+
+  .booking-form-card {
+    padding: 28px 18px;
+  }
+
+  .booking-form-card h3 {
+    font-size: 23px;
+  }
+
+  .booking-form-actions {
+    flex-direction: column;
+  }
+
+  /* Lediga rum */
+
+  .room-container .room-card {
+    padding: 30px 20px;
+  }
+
+  .room-container .room-card h3 {
+    font-size: 23px;
+  }
+
+  .room-container .room-card p {
+    font-size: 16px;
+  }
+
+  /* Vanlig användarvy */
+
+  .navbar {
+    padding: 18px 20px;
+  }
+
+  .main-content {
+    margin-top: 30px;
+  }
+
+  /* Notiser */
+
+  .notification {
+    left: 15px;
+    right: 15px;
+    top: 15px;
+  }
+}
+
+
+/* Gemensamt formulär för skapa och ändra bokning */
+
+.booking-edit-fields {
   width: 100%;
+  text-align: center;
 }
 
-.bookings-page h2 {
-  margin-bottom: 24px;
+.booking-edit-fields h3 {
+  color: #263c58;
+  font-size: 22px;
+  margin-bottom: 15px;
 }
 
-.bookings-container {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 20px;
+.booking-room-type {
+  color: #6b7787;
+  font-size: 15px;
+  margin-bottom: 25px;
 }
 
-.booking-card {
-  background: white;
-  padding: 24px;
-  border-radius: 12px;
-  border: 1px solid #e5e7eb;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+.booking-edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
 }
 
-.booking-card h3 {
-  margin-bottom: 16px;
-  color: #26364a;
+.booking-field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
 }
 
-.booking-card p {
-  margin-bottom: 10px;
-  color: #555;
+.booking-field label {
+  color: #526174;
   font-size: 14px;
+  font-weight: bold;
 }
 
-.cancel-button {
-  margin-top: 12px;
-  background-color: #dc4444;
-  color: white;
-  border: none;
-  padding: 10px 18px;
-  border-radius: 6px;
-  cursor: pointer;
+.booking-field input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #dce2e9;
+  border-radius: 8px;
+  font-size: 15px;
+  background: white;
+  color: #263445;
 }
 
-.cancel-button:hover {
-  background-color: #b92f2f;
+.booking-field input:focus {
+  outline: none;
+  border-color: #3974c6;
+  box-shadow: 0 0 0 3px rgba(57, 116, 198, 0.1);
 }
 
-.no-bookings {
-  color: #777;
-  padding: 20px 0;
+.booking-form-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.booking-form-actions button {
+  padding: 12px 22px;
+}
+
+@media (max-width: 600px) {
+  .booking-form-actions {
+    flex-direction: column;
+  }
+}
+
+/* Boka rum – samma knappstil som Ändra */
+.room-container .room-card button {
+  background: #edf3fb;
+  color: #3974c6;
+  font-size: 17px;
+  padding: 12px 24px;
+  border-radius: 8px;
+  margin-top: 15px;
+}
+
+.room-container .room-card button:hover {
+  background: #dce8f8;
 }
